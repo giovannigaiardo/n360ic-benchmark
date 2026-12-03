@@ -5,7 +5,20 @@ description = "Official code for the paper **'Neural 360° Image Compression: St
 readme = "README.md"
 authors = [{ name = "giovannigaiardo", email = "giovannigaiardo@hotmail.com" }]
 requires-python = ">=3.10"
-dependencies = []
+dependencies = [
+    "bjontegaard",
+    "fvcore",
+    "imageio",
+    "ipykernel",
+    "nbformat",
+    "numpy<2",
+    "pandas",
+    "piq",
+    "plotly",
+    "py360convert",
+    "scikit-image",
+    "tqdm",
+]
 
 [project.optional-dependencies]
 oslo = [

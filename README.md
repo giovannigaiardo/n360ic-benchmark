@@ -15,7 +15,36 @@ The evaluated codecs are vendored as git submodules under `codecs/`. After cloni
 git submodule update --init
 ```
 
-### OSLO / OSLO-IC
+And use the provided [adapters](./src/n360ic_benchmark/adapters/) to generate (bitstream + decoded image) pairs.
+
+## Evaluation
+
+This section walks through all project features available **after** end-to-end encoding is finishing.
+Everything from here assumes you already have decoded images and respective bitstreams at hand.
+
+### Image Quality
+
+We provide a complete toolbox to yield WS-PSNR and WS-SSIM from (src, recon) image pairs.
+
+### Bits-per-pixel
+
+Our scripts support single or multi-file bitstreams - anything that's necessary for decoding is accounted for, then divided by number of pixels.
+
+### BD-Rates
+
+For computing BD-rates, we leverage the `bjontegaard` module.
+
+### Complexity
+
+Metric | How to compute
+---|---
+Latency | Adapter run artifact
+GFLOPS | `fvcore`
+Memory Footprint | `nvidia-smi` (for GPU inference)
+Storage | Model parameters file size
+
+
+#### OSLO / OSLO-IC
 
 OSLO needs a specific PyTorch + PyTorch-Geometric + CUDA stack, so it ships as a
 Docker image. Dependency versions are pinned in `pyproject.toml` (the `oslo`

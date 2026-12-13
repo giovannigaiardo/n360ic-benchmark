@@ -3,20 +3,41 @@ import functools
 import piq
 
 from n360ic_benchmark.metrics.base_metric import Metric
+from n360ic_benchmark.metrics.ws_mse import ws_mse
+from n360ic_benchmark.metrics.ws_psnr import ws_psnr
+from n360ic_benchmark.metrics.ws_ssim import ws_ssim
 
 device = "cuda"
 
 METRICS = {
     # --- Planar Signal/Structural Full-Reference ---
+    "WS-MSE": Metric(
+        "WS-MSE",
+        functools.partial(ws_mse),
+        "FR",
+        True,
+    ),
     "PSNR": Metric(
         "PSNR",
         functools.partial(piq.psnr, data_range=1.0, reduction="none"),
         "FR",
         False,
     ),
+    "WS-PSNR": Metric(
+        "WS-PSNR",
+        functools.partial(ws_psnr),
+        "FR",
+        False,
+    ),
     "SSIM": Metric(
         "SSIM",
         functools.partial(piq.ssim, data_range=1.0, reduction="none"),
+        "FR",
+        False,
+    ),
+    "WS-SSIM": Metric(
+        "WS-SSIM",
+        functools.partial(ws_ssim),
         "FR",
         False,
     ),

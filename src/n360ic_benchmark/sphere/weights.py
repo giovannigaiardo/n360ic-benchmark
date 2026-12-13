@@ -1,15 +1,16 @@
 from functools import lru_cache
 
-import numpy as np
-from numpy.typing import DTypeLike, NDArray
+import torch
 
 
-@lru_cache(maxsize=64)
+@lru_cache(maxsize=16)
 def erp_weights(
     height: int,
-    dtype: DTypeLike = np.float64,
-) -> NDArray[np.floating]:
-    j = np.arange(height, dtype=dtype)
-    weights = np.cos((j + 0.5 - height / 2.0) * (np.pi / height))
-    weights.setflags(write=False)
-    return weights
+    device: torch.device | str = "cuda",
+    dtype: torch.dtype = torch.float32,
+) -> torch.Tensor:
+    j = torch.arange(height, device=device, dtype=dtype)
+    phi = (j + 0.5 - height / 2.0) * (torch.pi / height)
+    lat_w = torch.cos(phi)
+    lat_w = lat_w / lat_w.mean()
+    return lat_w.view(1, 1, height, 1)
